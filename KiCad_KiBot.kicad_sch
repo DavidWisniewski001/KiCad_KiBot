@@ -272,7 +272,7 @@
 		)
 		(uuid "62b01781-ae4a-4e68-9a17-1436f3c897e5")
 	)
-	(text "Variant: ${VARIANT}"
+	(text "Variant: ${KIBOT_VARIANT}"
 		(exclude_from_sim no)
 		(at 25.4 58.42 0)
 		(effects

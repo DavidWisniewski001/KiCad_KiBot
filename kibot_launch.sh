@@ -146,6 +146,8 @@ if [[ -z "$revision" ]]; then
     revision=$(python3 kibot_resources/scripts/get_changelog_version.py -f CHANGELOG.md)
 fi
 
+python3 kibot_resources/scripts/fix_sheet_uuid.py || exit 1
+
 # ODB++ output needs KiCad 9 or later
 kicad_major=$(kicad-cli --version 2>/dev/null | cut -d. -f1)
 all_group="all_group"

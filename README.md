@@ -1,6 +1,6 @@
 # KiCad KiBot Template
 
-A KiCad 8/9 project template that makes its own paperwork. You draw the schematic and board; [KiBot](https://github.com/INTI-CMNB/KiBot) produces the schematic PDF, fabrication and assembly drawings, Gerbers, drill files, BoM, 3D renders and ERC/DRC reports, on your computer or in GitHub Actions.
+A KiCad 8/9/10 project template that makes its own paperwork. You draw the schematic and board; [KiBot](https://github.com/INTI-CMNB/KiBot) produces the schematic PDF, fabrication and assembly drawings, Gerbers, drill files, BoM, 3D renders and ERC/DRC reports, on your computer or in GitHub Actions.
 
 ![Cover page of the generated schematic PDF](docs/schematic-cover.png)
 
@@ -9,19 +9,19 @@ A KiCad 8/9 project template that makes its own paperwork. You draw the schemati
 
 ## Install
 
-1. Clone the template into your KiCad templates folder. Use `8.0` instead of `9.0` for KiCad 8.
+1. Clone the template into your KiCad templates folder. For KiCad 8 or 9, use `8.0` or `9.0` instead of `10.0`, and set `kicad_version` in `.github/workflows/ci.yaml` to match.
 
    Windows (the folder may need an administrator prompt):
 
    ```
-   cd "C:\Program Files\KiCad\9.0\share\kicad\template"
+   cd "C:\Program Files\KiCad\10.0\share\kicad\template"
    git clone https://github.com/DavidWisniewski001/KiCad_KiBot.git
    ```
 
    Linux:
 
    ```
-   mkdir -p ~/.local/share/kicad/9.0/template && cd ~/.local/share/kicad/9.0/template
+   mkdir -p ~/.local/share/kicad/10.0/template && cd ~/.local/share/kicad/10.0/template
    git clone https://github.com/DavidWisniewski001/KiCad_KiBot.git
    ```
 
@@ -31,7 +31,7 @@ A KiCad 8/9 project template that makes its own paperwork. You draw the schemati
    mkdir -p ~/.fonts && cp -i KiCad_KiBot/kibot_resources/fonts/*.ttf ~/.fonts/ && fc-cache
    ```
 
-3. Copy the color theme `kibot_resources/colors/Altium_Theme.json` to your KiCad colors folder: `%APPDATA%\kicad\9.0\colors\` on Windows, `~/.config/kicad/9.0/colors/` on Linux.
+3. Copy the color theme `kibot_resources/colors/Altium_Theme.json` to your KiCad colors folder: `%APPDATA%\kicad\10.0\colors\` on Windows, `~/.config/kicad/10.0/colors/` on Linux.
 
 4. In KiCad choose **File → New Project From Template** and pick **KiCad KiBot Template**. On Linux, KiCad does not copy the `.github` folder, so copy it into the new project yourself.
 

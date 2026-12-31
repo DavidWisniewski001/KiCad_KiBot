@@ -35,7 +35,7 @@ definitions:
   DIR: Images
   SUFFIX: ""
   VIEW: top
-  RAYTRACING: true
+  RAYTRACING: false # true draws a floor and shadows behind the board in KiCad 10, and is much slower
   ROTATE_X: 0
   ROTATE_Y: 0
   ROTATE_Z: 0

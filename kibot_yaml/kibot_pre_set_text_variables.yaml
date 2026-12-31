@@ -32,7 +32,7 @@ preflight:
       text: '@COMPANY@'
     - variable: 'DESIGNER'
       text: '@DESIGNER@'
-    - variable: 'VARIANT'
+    - variable: 'KIBOT_VARIANT' # not VARIANT, which KiCad 10 uses for its own design variants
       text: '%V'
 
     # Changelog

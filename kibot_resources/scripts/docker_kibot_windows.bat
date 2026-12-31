@@ -3,12 +3,13 @@ REM Opens a shell in the KiBot container with only this project folder available
 REM Set KIBOT_IMAGE to use another image, for example one pinned to a digest.
 setlocal
 
-set "VERSION=8"
+set "VERSION=10"
 if "%~1"=="" goto :version_ok
 if /I not "%~1"=="-v" goto :usage
 set "VERSION=%~2"
 if "%VERSION%"=="8" goto :version_ok
 if "%VERSION%"=="9" goto :version_ok
+if "%VERSION%"=="10" goto :version_ok
 goto :usage
 
 :version_ok
@@ -26,5 +27,5 @@ docker run --rm -it ^
 exit /b %ERRORLEVEL%
 
 :usage
-echo Usage: %~nx0 [-v 8^|9]
+echo Usage: %~nx0 [-v 8^|9^|10]
 exit /b 1

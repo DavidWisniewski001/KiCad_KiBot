@@ -1,4 +1,5 @@
 """Tests for the helper scripts. KiBot and KiCad are replaced by small stand-ins."""
+import json
 import os
 import re
 import shutil
@@ -66,6 +67,23 @@ class SheetTitle(unittest.TestCase):
             self.assertEqual(title("9"), ".....")
 
 
+class SheetUuid(unittest.TestCase):
+    def fix(self, uuid):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = "f9e05184-c88b-4a88-ae9c-ab2bdb32be7c"
+            (Path(tmp) / "a.kicad_sch").write_text(f'(kicad_sch (version 1) (uuid "{root}") (symbol (uuid "{root[::-1]}")))')
+            project = Path(tmp) / "a.kicad_pro"
+            project.write_text(json.dumps({"schematic": {"top_level_sheets": [{"filename": "a.kicad_sch", "uuid": uuid}]}}))
+            subprocess.run([sys.executable, str(SCRIPTS / "fix_sheet_uuid.py")], cwd=tmp, check=True, capture_output=True)
+            return json.loads(project.read_text())["schematic"]["top_level_sheets"][0]["uuid"]
+
+    def test_missing_id_is_filled_in(self):
+        self.assertEqual(self.fix("00000000-0000-0000-0000-000000000000"), "f9e05184-c88b-4a88-ae9c-ab2bdb32be7c")
+
+    def test_existing_id_is_kept(self):
+        self.assertEqual(self.fix("11111111-2222-3333-4444-555555555555"), "11111111-2222-3333-4444-555555555555")
+
+
 @unittest.skipIf(os.name == "nt", "needs bash")
 class Launch(unittest.TestCase):
     def setUp(self):
@@ -103,6 +121,7 @@ class Launch(unittest.TestCase):
 
     def test_groups(self):
         self.assertTrue(self.launch()[1][1].endswith("|all_group_k9|"))
+        self.assertTrue(self.launch(KICAD="10.0.9")[1][1].endswith("|all_group_k9|"))
         self.assertTrue(self.launch(KICAD="8.0.9")[1][1].endswith("|all_group|"))
 
     def test_custom_variant_folder(self):
@@ -145,6 +164,8 @@ class Launch(unittest.TestCase):
                                    f"--volume={self.project.resolve()}:/project:rw"})
         self.assertIn("127.0.0.1:8000:8000", args)
         self.assertIn("ghcr.io/inti-cmnb/kicad9_auto_full:dev", args)
+        subprocess.run(["sh", str(script)], env=self.env, check=True)
+        self.assertIn("ghcr.io/inti-cmnb/kicad10_auto_full:dev", self.log.read_text().splitlines())
         self.assertNotEqual(subprocess.run(["sh", str(script), "-v", "7"], env=self.env,
                                            capture_output=True).returncode, 0)
 

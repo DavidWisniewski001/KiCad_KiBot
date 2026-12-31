@@ -23,6 +23,8 @@ Every file comes from that project except those listed as new below. Changes are
 - `kibot_launch.sh`: no longer uses `eval`, checks its arguments, reports failures, keeps the web server on this computer, and only stops its own server.
 - Docker scripts: share only the project folder, not the home folder or the password file `/etc/shadow`, and publish port 8000 to this computer only.
 - `ci.yaml`: actions locked to exact commits, no forced push to `main`, releases made with GitHub's own tool, and tagged releases now build all outputs when the variant is `DRAFT`. Skips itself in the template's own repository.
+- Added KiCad 10 support, now the default in `ci.yaml` and the Docker scripts. New `fix_sheet_uuid.py` works around a missing ID in KiCad 10 project files.
+- Renamed the text variable `VARIANT` to `KIBOT_VARIANT`, because KiCad 10 uses the first name itself. 3D renders no longer use ray tracing.
 - `get_changelog.py`: finds the `[Unreleased]` section.
 - Fixed wrong paths in the README template and two KiBot files.
 - New: `README.md`, `docs/`, `tests/`, `.github/workflows/checks.yaml`, `.gitattributes`, `meta/icon.png`, `meta/info.html`, this file.

@@ -19,7 +19,7 @@ This template is meant to be used in a CI/CD environment on GitHub. The workflow
 - Any custom font used in the project must be added to the [`kibot_resources/fonts`](../kibot_resources/fonts) folder.
 
 > [!NOTE]
-> KiCad 9 allows for fonts to be embedded in the schematic. However, it is still good practice to add the fonts in the folder mentioned.
+> KiCad 9 and later allow for fonts to be embedded in the schematic. However, it is still good practice to add the fonts in the folder mentioned.
 
 - There are two branches, a `main` and a `dev` branch. The `dev` branch is the working branch. The `main` should only be used for pull requests and releases.
 
@@ -37,7 +37,7 @@ This template is meant to be used in a CI/CD environment on GitHub. The workflow
     kibot_variant: DRAFT
   ```
 
-- The `kicad_version` variable in [.github/workflows/ci.yaml](../.github/workflows/ci.yaml) should be selected according to the desired KiCad version. Supported versions are 8 and 9.
+- The `kicad_version` variable in [.github/workflows/ci.yaml](../.github/workflows/ci.yaml) should be selected according to the desired KiCad version. Supported versions are 8, 9 and 10. Use the version you save your project files with: older versions cannot open files saved by a newer one.
 
 - You should work locally on the `dev` branch. When a change is made, the changes should be pushed to GitHub which will trigger the KiBot workflow. The generated files will be committed and pushed back to the repository.
 
@@ -90,18 +90,18 @@ This template is meant to be used in a CI/CD environment on GitHub. The workflow
 If you only use GitHub Actions, skip this step. Otherwise:
 
 1. Install and start [Docker Desktop](https://docs.docker.com/desktop/). You can also [install KiBot directly](https://kibot.readthedocs.io/en/master/installation.html).
-2. From the project folder, open the KiBot container. Leave out `-v 9` for KiCad 8.
+2. From the project folder, open the KiBot container. It uses KiCad 10; add `-v 8` or `-v 9` for an older version.
 
    Windows:
 
    ```
-   .\kibot_resources\scripts\docker_kibot_windows.bat -v 9
+   .\kibot_resources\scripts\docker_kibot_windows.bat
    ```
 
    Linux:
 
    ```
-   ./kibot_resources/scripts/docker_kibot_linux.sh -v 9
+   ./kibot_resources/scripts/docker_kibot_linux.sh
    ```
 
 The container can only see this project folder. Files saved elsewhere in the container, such as the KiCost price cache, are lost when you close it. By default it uses KiBot's `dev` image; set `KIBOT_IMAGE` to choose another.
@@ -224,7 +224,7 @@ On the same page, The `Revision` and `Company` fields should be set to `${REVISI
 
 For an automated table of contents, you should copy the root page of the template into your project, or use the `${SHEET_NAME_X}` text variables. These variables will be replaced by the sheet name (page `X`) when running KiBot. Currently the maximum number of pages is set to 40. You are free to add new text variables in [`kibot_yaml/kibot_pre_set_text_variables`](../kibot_yaml/kibot_pre_set_text_variables.yaml).
 
-The `${VARIANT}` text variable is replaced by the current variant name (e.g. DRAFT or RELEASED). 
+The `${KIBOT_VARIANT}` text variable is replaced by the current variant name (e.g. DRAFT or RELEASED). 
 
 The `${RELEASE_DATE}` and `${RELEASE_DATE_NUM}` will be replaced by the tag release date and are just the same date in different formats (for example, `${RELEASE_DATE} = 17-Dec-2024` and `${RELEASE_DATE_NUM} = 2024-12-17`).
 

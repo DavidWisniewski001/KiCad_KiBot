@@ -2,16 +2,16 @@
 # Opens a shell in the KiBot container with only this project folder available.
 # Set KIBOT_IMAGE to use another image, for example one pinned to a digest.
 
-VERSION=8
+VERSION=10
 while getopts "v:" opt; do
     case "$opt" in
         v) VERSION="$OPTARG" ;;
-        *) echo "Usage: $0 [-v 8|9]" >&2; exit 1 ;;
+        *) echo "Usage: $0 [-v 8|9|10]" >&2; exit 1 ;;
     esac
 done
 
 case "$VERSION" in
-    8|9) ;;
+    8|9|10) ;;
     *) echo "Unsupported version: $VERSION" >&2; exit 1 ;;
 esac
 
